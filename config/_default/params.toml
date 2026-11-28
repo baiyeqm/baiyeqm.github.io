@@ -22,7 +22,8 @@ hotlinkFeatureImage = false
 fingerprintAlgorithm = "sha256"
 
 [header]
-  layout = "basic"
+  # 固定在视口顶部，不随页面滚动（占位高度由 layouts/partials/header/fixed-fill.html 校正）
+  layout = "fixed-fill"
 
 [footer]
   showMenu = true

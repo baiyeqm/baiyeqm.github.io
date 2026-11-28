@@ -1,0 +1,43 @@
+/* 站点自定义样式：由主题 head.html 自动合并进 CSS bundle */
+
+/* 顶部导航栏固定在视口顶部后，为文档流留出等高占位，避免正文被遮挡。
+   56px = 桌面菜单 h-12(48px) + .main-menu 上下各 4px padding */
+.bf-header-spacer {
+  height: 3.5rem;
+}
+
+/* 固定栏与正文之间加一条细分隔线，滚动时层次更清楚 */
+.bf-site-header {
+  border-bottom: 1px solid rgb(var(--color-neutral-200));
+  box-shadow: 0 1px 3px #0f172a0a;
+}
+
+html.dark .bf-site-header {
+  border-bottom-color: rgb(var(--color-neutral-700));
+  box-shadow: 0 1px 3px #00000040;
+}
+
+/* 主题默认按 148px 的 hero 留白设置锚点偏移，固定栏只有 56px，这里校正回紧贴栏下 */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+.anchor {
+  top: -4.5rem;
+}
+
+[id^="fn"],
+[id^="fnref"] {
+  scroll-margin-top: 4.5rem;
+}
+
+#main-content {
+  scroll-margin-top: 4.5rem;
+}
+
+/* 打印时不需要固定栏与占位 */
+@media print {
+  .bf-header-spacer {
+    height: 0;
+  }
+}

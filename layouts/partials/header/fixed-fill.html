@@ -1,0 +1,8 @@
+{{/* 覆盖主题 fixed-fill 布局：本站未启用 hero，无需为主题预留 148px 空白。
+      占位高度与导航栏实际高度（约 56px）由 assets/css/custom.css 定义。 */}}
+<div class="bf-header-spacer"></div>
+<div class="bf-site-header fixed top-0 inset-x-0 bg-neutral dark:bg-neutral-800 z-100">
+  <div class="relative m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32">
+    {{ partial "header/basic.html" . }}
+  </div>
+</div>
