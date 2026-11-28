@@ -20,6 +20,6 @@ draft: true
 
 第二，如何放松。
 
-![](https://xiangeiaerjinongdehuashu.chibaba.cn/images/book/%E7%8C%AE%E7%BB%99%E9%98%BF%E5%B0%94%E5%90%89%E4%BE%AC%E7%9A%84%E8%8A%B1%E6%9D%9F.jpg)
+![摊开的旧书上放着一束白色小野花——读完《献给阿尔吉侬的花束》之前，先留一点安静](/images/flowers-for-algernon.webp)
 
 先把这本书看完吧
