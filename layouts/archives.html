@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <header class="mb-8">
+    <h1 class="text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | emojify }}</h1>
+  </header>
+  <section class="prose max-w-full dark:prose-invert">
+    {{ .Content }}
+    {{ $posts := where site.RegularPages "Section" "post" }}
+    {{ range $posts.GroupByDate "2006" }}
+      <h2>{{ .Key }}</h2>
+      <ul>
+        {{ range .Pages }}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <span class="text-sm text-neutral-500 dark:text-neutral-400">— {{ .Date.Format "2006-01-02" }}</span>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </section>
+{{ end }}
