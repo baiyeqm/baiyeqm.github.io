@@ -1,7 +1,8 @@
 # -- Site Configuration --
-# Blowfish v3.11.0 · https://blowfish.page/docs/configuration/
+# LoveIt v0.4.2 · https://github.com/dillonzq/LoveIt
+# 主题自带的 hugo.toml 提供全部默认值，这里只覆盖站点自身需要的部分。
 
-theme = "blowfish"
+theme = "LoveIt"
 baseURL = "https://baiyeqm.github.io/"
 defaultContentLanguage = "zh-CN"
 hasCJKLanguage = true
@@ -15,14 +16,9 @@ buildFuture = false
 [pagination]
   pagerSize = 10
 
-[imaging]
-  anchor = 'Center'
-
 [taxonomies]
   tag = "tags"
   category = "categories"
-  author = "authors"
-  series = "series"
 
 # 不额外配置 permalinks：Hugo 默认按文件名生成 /post/{filename}/，
 # 与旧站 NexT 的 /post/understanding_paxos/ 等外链逐字一致。
@@ -33,25 +29,6 @@ buildFuture = false
   filename = 'sitemap.xml'
   priority = 0.5
 
+# JSON 输出供主题的本地搜索索引使用
 [outputs]
   home = ["HTML", "RSS", "JSON"]
-
-[related]
-  threshold = 0
-  toLower = false
-
-  [[related.indices]]
-    name = "tags"
-    weight = 100
-
-  [[related.indices]]
-    name = "categories"
-    weight = 100
-
-  [[related.indices]]
-    name = "series"
-    weight = 50
-
-  [[related.indices]]
-    name = "date"
-    weight = 10

@@ -1,20 +1,40 @@
-{{ define "main" }}
-  <header class="mb-8">
-    <h1 class="text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | emojify }}</h1>
-  </header>
-  <section class="prose max-w-full dark:prose-invert">
-    {{ .Content }}
-    {{ $posts := where site.RegularPages "Section" "post" }}
-    {{ range $posts.GroupByDate "2006" }}
-      <h2>{{ .Key }}</h2>
-      <ul>
-        {{ range .Pages }}
-          <li>
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            <span class="text-sm text-neutral-500 dark:text-neutral-400">— {{ .Date.Format "2006-01-02" }}</span>
-          </li>
-        {{ end }}
-      </ul>
-    {{ end }}
-  </section>
-{{ end }}
+{{- /* 归档页：汇总 post 目录下全部文章，按年份分组。
+       沿用主题 section.html 的结构与样式类，保持视觉一致。 */ -}}
+
+{{- define "title" }}
+    {{- .Params.Title | default .Section }} - {{ .Site.Title -}}
+{{- end -}}
+
+{{- define "content" -}}
+    <div class="page archive">
+        {{- /* Title */ -}}
+        <h2 class="single-title title-pulse">
+            {{- .Params.Title | default .Section -}}
+        </h2>
+
+        {{- /* Content */ -}}
+        {{- with .Content -}}
+            <div class="single">
+                <div class="content" id="content">
+                    {{- . -}}
+                </div>
+            </div>
+        {{- end -}}
+
+        {{- /* Posts */ -}}
+        {{- $posts := where site.RegularPages "Section" "post" -}}
+        {{- range $posts.GroupByDate "2006" -}}
+            <h3 class="group-title">{{ .Key }}</h3>
+            {{- range .Pages -}}
+                <article class="archive-item">
+                    <a href="{{ .RelPermalink }}" class="archive-item-link">
+                        {{- .Title | emojify -}}
+                    </a>
+                    <span class="archive-item-date">
+                        {{- .Date.Format "01-02" -}}
+                    </span>
+                </article>
+            {{- end -}}
+        {{- end -}}
+    </div>
+{{- end -}}

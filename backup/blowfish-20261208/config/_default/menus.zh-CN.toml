@@ -1,0 +1,28 @@
+# -- Main Menu --
+
+[[main]]
+  name = "首页"
+  url = "/"
+  weight = 10
+
+[[main]]
+  name = "文章"
+  url = "/post/"
+  weight = 20
+
+[[main]]
+  name = "归档"
+  url = "/archives/"
+  weight = 30
+
+[[main]]
+  name = "关于"
+  url = "/about/"
+  weight = 40
+
+# -- Footer Menu --
+
+[[footer]]
+  name = "GitHub"
+  url = "https://github.com/baiyeqm"
+  weight = 10

@@ -2,7 +2,7 @@
 title: "Paxos Simple 阅读笔记"
 date: 2022-12-23T19:37:07+08:00
 draft: false
-math: mathjax
+math: true
 ---
 
 ## 问题定义

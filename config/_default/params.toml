@@ -1,88 +1,75 @@
 # -- Theme Options --
-# Blowfish v3.11.0 · https://blowfish.page/docs/configuration/#theme-parameters
+# LoveIt v0.4.2 · https://github.com/dillonzq/LoveIt
+# 未列出的项沿用主题自带 hugo.toml 的默认值。
 
-colorScheme = "blowfish"
-defaultAppearance = "light"
-autoSwitchAppearance = true
+# 跟随系统深浅色，并允许读者手动切换
+defaultTheme = "auto"
 
-enableA11y = false
-enableSearch = true
-enableCodeCopy = true
-enableStructuredBreadcrumbs = false
-replyByEmail = false
+dateFormat = "2006-01-02"
+title = "白夜的博客"
+description = "雨水落进大海"
 
-mainSections = ["post"]
-
-disableImageOptimization = false
-disableImageOptimizationMD = false
-disableTextInHeader = false
-hotlinkFeatureImage = false
-
-# 缩短资源指纹，避免 Linux CI 上超长文件名
-fingerprintAlgorithm = "sha256"
+[author]
+  name = "白夜"
 
 [header]
-  # 固定在视口顶部，不随页面滚动（占位高度由 layouts/partials/header/fixed-fill.html 校正）
-  layout = "fixed-fill"
+  desktopMode = "fixed"
+  mobileMode = "auto"
+
+  [header.title]
+    name = "白夜的博客"
+    typeit = false
 
 [footer]
-  showMenu = true
-  showCopyright = true
-  showThemeAttribution = true
-  showAppearanceSwitcher = true
-  showScrollToTop = true
+  enable = true
+  hugo = true
+  copyright = true
+  author = true
+  since = 2022
 
-[homepage]
-  layout = "page"
-  showRecent = true
-  showRecentItems = 10
-  showMoreLink = true
-  showMoreLinkDest = "/post/"
-  cardView = false
-  cardViewScreenWidth = false
+[app]
+  title = "白夜的博客"
+  # 站点目前没有图标资源（static/ 下只有文章配图），
+  # 关闭后页面不再输出 favicon / apple-touch-icon 等链接，避免每页 6 个 404。
+  # 之后若放入图标文件，把它改回 false 即可。
+  noFavicon = true
 
-[article]
-  showDate = true
-  showViews = false
-  showLikes = false
-  showDateUpdated = false
-  showAuthor = true
-  showHero = false
-  showBreadcrumbs = false
-  showDraftLabel = true
-  showEdit = false
-  showHeadingAnchors = true
-  showPagination = true
-  showReadingTime = true
-  showReadingProgress = true
-  showWordCount = true
-  showTableOfContents = true
-  showTaxonomies = false
-  showZenMode = false
+[home]
+  [home.profile]
+    enable = true
+    title = "白夜的博客"
+    subtitle = "雨水落进大海"
+    typeit = false
+    # 社交链接：params.social 全部留空，页面不再展示任何社交入口
+    social = true
+
+  [home.posts]
+    enable = true
+    paginate = 10
+
+[section]
+  paginate = 20
 
 [list]
-  showHero = false
-  showBreadcrumbs = false
-  showSummary = true
-  showViews = false
-  showLikes = false
-  showTableOfContents = false
-  showCards = false
-  groupByYear = true
-  cardView = false
+  paginate = 20
 
-[sitemap]
-  excludedKinds = ["taxonomy", "term"]
+[page]
+  [page.toc]
+    enable = true
+    auto = true
 
-[taxonomy]
-  showTermCount = true
-  showHero = false
-  showBreadcrumbs = false
-  cardView = false
+  [page.code]
+    copy = true
+    lineNos = true
 
-[term]
-  showHero = false
-  showBreadcrumbs = false
-  showTableOfContents = true
-  groupByYear = false
-  cardView = false
+  [page.comment]
+    enable = false
+
+[search]
+  enable = true
+  type = "lunr"
+  contentLength = 4000
+
+# 置空表示使用主题自带的本地第三方库，不走 jsDelivr CDN
+[cdn]
+  data = ""
